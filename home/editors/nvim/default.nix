@@ -34,7 +34,9 @@
     jdt-language-server
     rust-analyzer
     texlab
+    texliveMedium
     zathura
+    ghostscript
     neovim-remote
     prettierd
   ];

@@ -33,6 +33,7 @@
     ./git/gitsigns.nix
 
     # Utilities
+    ./utils/snacks-image.nix
     ./utils/which-key.nix
     ./utils/obsidian.nix
   ];

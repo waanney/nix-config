@@ -7,6 +7,7 @@
         init = function()
           -- Cấu hình Zathura tích hợp chuẩn của VimTeX (tự quản lý 1 cửa sổ duy nhất)
           vim.g.vimtex_view_method = "zathura"
+          vim.g.vimtex_view_automatic = 1
           vim.g.vimtex_compiler_method = "latexmk"
           vim.g.vimtex_quickfix_mode = 0
           vim.g.vimtex_complete_enabled = 0 -- Tắt complete cũ của VimTeX để Blink.cmp + TexLab xử lý siêu mượt
@@ -22,6 +23,15 @@
               "-file-line-error",
             },
           }
+
+          vim.api.nvim_create_autocmd("User", {
+            pattern = "VimtexEventInitPost",
+            callback = function()
+              if vim.fn.expand("%:e") == "tex" then
+                vim.cmd.VimtexCompile({ bang = true })
+              end
+            end,
+          })
         end,
         config = function()
           -- Keybindings chuẩn chỉ của VimTeX
